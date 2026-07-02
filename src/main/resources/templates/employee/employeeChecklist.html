@@ -1,0 +1,113 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div class="dashboard-card">
+
+  <div class="mb-3">
+
+    <button class="btn btn-secondary"
+            onclick="loadEmployeeTasks()">
+
+      ← Back to Tasks
+
+    </button>
+
+  </div>
+
+  <div class="card-header-custom mb-4">
+
+    <h4>
+      📋 Task Checklist
+    </h4>
+
+    <p class="text-muted mb-0">
+
+      Task :
+      <strong th:text="${task.taskTitle}"></strong>
+
+    </p>
+
+  </div>
+
+  <div class="table-responsive">
+
+    <table class="table table-bordered">
+
+      <thead>
+
+      <tr>
+
+        <th>#</th>
+        <th>Checklist Item</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Action</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr th:if="${#lists.isEmpty(checklistItems)}">
+
+        <td colspan="5" class="text-center">
+
+          No checklist items found.
+
+        </td>
+
+      </tr>
+
+      <tr th:each="item, stat : ${checklistItems}">
+
+        <td th:text="${stat.count}"></td>
+
+        <td th:text="${item.itemName}"></td>
+
+        <td th:text="${item.description} ?: 'No Description'"></td>
+
+        <td>
+
+                    <span class="badge bg-success"
+                          th:if="${item.completed}">
+
+                        Completed
+
+                    </span>
+
+          <span class="badge bg-warning text-dark"
+                th:unless="${item.completed}">
+
+                        Pending
+
+                    </span>
+
+        </td>
+
+        <td>
+
+          <button class="btn btn-success btn-sm"
+                  th:if="${!item.completed}"
+                  th:onclick="'completeChecklist(' + ${item.id} + ',' + ${task.taskId} + ')'">
+
+            Mark Complete
+
+          </button>
+
+          <span th:if="${item.completed}">
+
+                        ✓ Done
+
+                    </span>
+
+        </td>
+
+      </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

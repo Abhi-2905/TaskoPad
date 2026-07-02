@@ -1,0 +1,38 @@
+
+<html xmlns:th="http://www.thymeleaf.org">
+<div class="card shadow">
+
+  <div class="card-header">
+    <h5>Employee Message</h5>
+  </div>
+
+  <div class="card-body">
+
+    <p>
+      <strong>Employee:</strong>
+      <span th:text="${message.employee.name}"></span>
+    </p>
+
+    <p>
+      <strong>Subject:</strong>
+      <span th:text="${message.subject}"></span>
+    </p>
+
+    <p>
+      <strong>Message:</strong>
+    </p>
+
+    <div class="border rounded p-3 bg-light"
+         th:text="${message.message}">
+    </div>
+
+    <div class="mt-3">
+      <small class="text-muted"
+             th:text="${#temporals.format(message.createdAt,
+                   'dd MMM yyyy hh:mm a')}">
+      </small>
+    </div>
+
+  </div>
+
+</div>

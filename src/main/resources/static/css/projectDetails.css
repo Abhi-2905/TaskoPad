@@ -1,0 +1,210 @@
+/* Background */
+
+body{
+    background:#f4f7fb;
+}
+
+
+/* Cards */
+
+.card{
+    border:none;
+    border-radius:18px;
+    transition:.25s;
+}
+
+.card:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 15px 35px rgba(0,0,0,.08);
+
+}
+
+
+/* Headings */
+
+h2,h5{
+
+    color:#1f2937;
+
+}
+
+
+/* Progress */
+
+.progress{
+
+    border-radius:20px;
+
+    background:#e9ecef;
+
+}
+
+.progress-bar{
+
+    border-radius:20px;
+
+}
+
+
+/* Table */
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+.table thead{
+
+    background:#f8fafc;
+
+}
+
+.table th{
+
+    font-weight:600;
+
+    color:#374151;
+
+    border:none;
+
+}
+
+.table td{
+
+    vertical-align:middle;
+
+}
+
+
+/* Badges */
+
+.badge{
+
+    padding:8px 14px;
+
+    border-radius:30px;
+
+    font-size:.80rem;
+
+    font-weight:600;
+
+}
+
+
+/* Team Circle */
+
+.member-avatar{
+
+    width:55px;
+
+    height:55px;
+
+    border-radius:50%;
+
+    background:#2563eb;
+
+    color:white;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    font-weight:bold;
+
+    font-size:18px;
+
+}
+
+
+/* Statistics */
+
+.stat-card{
+
+    text-align:center;
+
+    border-radius:15px;
+
+    border:1px solid #eef2f7;
+
+    padding:20px;
+
+    transition:.3s;
+
+}
+
+.stat-card:hover{
+
+    background:#2563eb;
+
+    color:white;
+
+}
+
+.stat-card:hover h4{
+
+    color:white;
+
+}
+
+
+/* Task Cards */
+
+.task-card{
+
+    border:1px solid #edf2f7;
+
+    border-radius:15px;
+
+    transition:.25s;
+
+}
+
+.task-card:hover{
+
+    border-color:#2563eb;
+
+    transform:translateY(-2px);
+
+}
+
+
+/* Back Button */
+
+.btn-light{
+
+    border-radius:12px;
+
+}
+
+
+/* Icons */
+
+.bi{
+
+    margin-right:5px;
+
+}
+
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    h2{
+
+        font-size:24px;
+
+    }
+
+    .card-body{
+
+        padding:20px;
+
+    }
+
+}

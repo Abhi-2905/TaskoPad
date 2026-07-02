@@ -1,0 +1,155 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div class="container mt-4">
+
+  <div class="card shadow border-0 rounded-4">
+
+    <div class="card-header bg-primary text-white
+            d-flex justify-content-between align-items-center">
+
+      <button type="button"
+              class="btn btn-secondary mb-3"
+              onclick="goToEmpDashboard()">
+        <i class="lni lni-arrow-left"></i>
+        Back
+      </button>
+
+      <h4 class="mb-0">
+        📁 Task Reports
+      </h4>
+
+    </div>
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+          <thead>
+
+          <tr>
+
+            <th>Project</th>
+            <th>Task</th>
+            <th>Priority</th>
+            <th>Deadline</th>
+            <th>Status</th>
+            <th>Report</th>
+            <th>Action</th>
+
+          </tr>
+
+          </thead>
+
+          <tbody>
+
+          <tr th:if="${#lists.isEmpty(tasks)}">
+
+            <td colspan="7"
+                class="text-center text-muted">
+
+              No tasks assigned.
+
+            </td>
+
+          </tr>
+
+          <tr th:each="task : ${tasks}">
+
+            <!-- Project Name -->
+            <td th:text="${task.project != null ? task.project.projectName : 'No Project'}">
+              No Project
+            </td>
+
+            <!-- Task Title -->
+            <td th:text="${task.taskTitle}">
+              Task
+            </td>
+
+            <!-- Priority -->
+            <td th:text="${task.priority}">
+              Priority
+            </td>
+
+            <!-- Deadline -->
+            <td th:text="${task.deadline}">
+              Deadline
+            </td>
+
+            <!-- Status -->
+            <td>
+
+                            <span class="badge"
+                                  th:classappend="
+                                    ${task.status == 'Completed'} ? ' bg-success' :
+                                    (${task.status == 'In Progress'} ? ' bg-warning' : ' bg-secondary')"
+                                  th:text="${task.status}">
+
+                                Status
+
+                            </span>
+
+            </td>
+
+            <!-- Report -->
+            <td>
+
+    <span th:if="${reportMap[task.taskId] == null}"
+          class="text-muted">
+
+        No File
+
+    </span>
+
+              <a th:if="${reportMap[task.taskId] != null}"
+                 href="javascript:void(0)"
+                 th:onclick="'viewEmployeeReport(' + ${reportMap[task.taskId].id} + ')'"
+                 th:text="${reportMap[task.taskId].fileName}"
+                 class="text-primary text-decoration-none">
+
+                File Name
+
+              </a>
+
+            </td>
+
+            <!-- Upload -->
+            <td>
+
+              <form th:id="'uploadForm' + ${task.taskId}"
+                    enctype="multipart/form-data">
+
+                <input type="hidden"
+                       name="taskId"
+                       th:value="${task.taskId}">
+
+                <input type="file"
+                       name="file"
+                       class="form-control form-control-sm mb-2"
+                       required>
+
+                <button type="button"
+                        class="btn btn-sm btn-primary"
+                        th:onclick="'uploadTaskReport(' + ${task.taskId} + ')'">
+
+                  Upload
+
+                </button>
+
+              </form>
+            </td>
+
+          </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

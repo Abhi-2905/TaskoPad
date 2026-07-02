@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<html>
+
+<head>
+  <title>Projects</title>
+
+  <style>
+    .table th,
+    .table td {
+      vertical-align: middle;
+    }
+
+    .table small {
+      display: block;
+      max-width: 250px;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- PROJECT STATS -->
+
+  <div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+
+      <div class="stats-card blue">
+
+        <i class="lni lni-briefcase"></i>
+
+        <h5 style="color:black">Total Projects</h5>
+
+        <h2 th:text="${totalProjects}">0</h2>
+
+      </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+      <div class="stats-card green">
+
+        <i class="lni lni-checkmark-circle"></i>
+
+        <h5 style="color:black">Completed</h5>
+
+        <h2 th:text="${completedProjects}">0</h2>
+
+      </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+      <div class="stats-card orange">
+
+        <i class="lni lni-spinner-arrow"></i>
+
+        <h5 style="color:black">In Progress</h5>
+
+        <h2 th:text="${inProgressProjects}">0</h2>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- PROJECT TABLE -->
+
+  <div class="dashboard-card">
+
+    <div class="card-header-custom">
+
+      <h4>All Projects</h4>
+
+      <button class="btn btn-primary" onclick="loadAddProject()">
+
+        + Add Project
+
+      </button>
+
+    </div>
+
+    <div class="table-responsive">
+
+      <table class="table align-middle table-nowrap">
+
+        <thead>
+
+          <tr>
+
+            <th>ID</th>
+            <th>Project</th>
+            <th>Client</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th class="text-center">Team Size</th>
+            <th class="text-center">Actions</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody>
+
+          <tr th:each="project : ${projects}">
+
+            <td th:text="${project.id}"></td>
+
+            <td>
+
+              <div>
+
+                <strong th:text="${project.projectName}"></strong>
+
+                <br>
+
+                <small class="text-muted" th:text="${project.description}">
+                </small>
+
+              </div>
+
+            </td>
+
+            <td th:text="${project.clientName}"></td>
+
+            <td>
+
+              <span class="badge bg-danger" th:if="${project.priority=='High'}">
+
+                High
+
+              </span>
+
+              <span class="badge bg-warning text-dark" th:if="${project.priority=='Medium'}">
+
+                Medium
+
+              </span>
+
+              <span class="badge bg-success" th:if="${project.priority=='Low'}">
+
+                Low
+
+              </span>
+
+            </td>
+
+            <td>
+
+              <span class="badge bg-secondary" th:if="${project.status=='Not Started'}">
+
+                Not Started
+
+              </span>
+
+              <span class="badge bg-primary" th:if="${project.status=='In Progress'}">
+
+                In Progress
+
+              </span>
+
+              <span class="badge bg-success" th:if="${project.status=='Completed'}">
+
+                Completed
+
+              </span>
+
+              <span class="badge bg-warning text-dark" th:if="${project.status=='On Hold'}">
+
+                On Hold
+
+              </span>
+
+            </td>
+
+            <td th:text="${project.startDate}"></td>
+
+            <td th:text="${project.endDate}"></td>
+
+            <td class="text-center">
+
+              <span class="badge bg-dark px-3 py-2">
+
+                0 Members
+
+              </span>
+
+            </td>
+
+            <td class="text-center">
+
+              <div class="d-flex flex-column gap-2 align-items-center">
+
+                <button class="btn btn-sm btn-primary" th:onclick="'loadEditProject(' + ${project.id} + ')'">
+
+                  Edit
+
+                </button>
+
+                <a th:href="@{/deleteProject/{id}(id=${project.id})}" class="btn btn-sm btn-danger">
+
+                  Delete
+
+                </a>
+
+              </div>
+
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+
+      <div class="d-flex justify-content-center mt-4">
+
+        <nav>
+
+          <ul class="pagination">
+
+            <!-- Previous -->
+
+            <li class="page-item" th:if="${currentPage > 0}">
+
+              <a class="page-link" href="#" th:onclick="'loadProjectsPage(' + (${currentPage}-1) + '); return false;'">
+
+                Previous
+
+              </a>
+
+            </li>
+
+            <!-- Page Numbers -->
+
+            <li class="page-item" th:each="i : ${#numbers.sequence(0,totalPages-1)}">
+
+              <a class="page-link" href="#" th:text="${i+1}"
+                th:onclick="'loadProjectsPage(' + ${i} + '); return false;'">
+
+              </a>
+
+            </li>
+
+            <!-- Next -->
+
+            <li class="page-item" th:if="${currentPage < totalPages-1}">
+
+              <a class="page-link" href="#" th:onclick="'loadProjectsPage(' + (${currentPage}+1) + '); return false;'">
+
+                Next
+
+              </a>
+
+            </li>
+
+          </ul>
+
+        </nav>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</body>
+
+</html>

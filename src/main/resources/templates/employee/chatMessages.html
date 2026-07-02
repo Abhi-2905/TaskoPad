@@ -1,0 +1,59 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div th:if="${#lists.isEmpty(messages)}"
+     class="text-center text-muted mt-5">
+
+  No messages yet.
+
+</div>
+
+<div th:each="msg : ${messages}">
+
+  <!-- Admin Message -->
+  <div th:if="${msg.sender == 'ADMIN'}"
+       class="d-flex justify-content-start mb-3">
+
+    <div class="bg-light border p-3 rounded"
+         style="max-width:70%;">
+
+      <div th:text="${msg.message}"></div>
+
+      <small th:text="${#temporals.format(msg.createdAt,'dd MMM hh:mm a')}"></small>
+
+    </div>
+
+  </div>
+
+  <!-- Employee Message -->
+  <div th:if="${msg.sender == 'EMPLOYEE'}"
+       class="d-flex justify-content-end mb-3">
+
+    <div class="bg-primary text-white p-3 rounded"
+         style="max-width:70%;">
+
+      <div th:text="${msg.message}"></div>
+
+      <div class="d-flex justify-content-between align-items-center mt-1">
+
+        <small th:text="${#temporals.format(msg.createdAt,'dd MMM hh:mm a')}"></small>
+
+        <small
+                class="message-status"
+                th:id="'status-' + ${msg.id}">
+
+    <span th:if="${msg.read}">
+        ✓✓
+    </span>
+
+          <span th:unless="${msg.read}">
+        ✓
+    </span>
+
+        </small>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

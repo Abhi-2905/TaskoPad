@@ -1,0 +1,67 @@
+<html xmlns:th="http://www.thymeleaf.org"><div class="card shadow">
+
+  <div class="card-header">
+    <h5 class="mb-0">
+      Admin Sent Messages
+    </h5>
+  </div>
+
+  <div class="card-body">
+
+    <div th:if="${#lists.isEmpty(messages)}"
+         class="alert alert-info">
+      No messages found.
+    </div>
+
+    <table th:unless="${#lists.isEmpty(messages)}"
+           class="table table-bordered">
+
+      <thead>
+      <tr>
+        <th>Employee</th>
+        <th>Message</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+      </thead>
+
+      <tbody>
+
+      <tr th:each="msg : ${messages}">
+
+        <td th:text="${msg.employee.name}">
+          Employee
+        </td>
+
+        <td th:text="${msg.message}">
+          Message
+        </td>
+
+        <td th:text="${#temporals.format(msg.createdAt,
+                      'dd MMM yyyy hh:mm a')}">
+          Date
+        </td>
+
+        <td>
+
+                    <span th:if="${msg.read}"
+                          class="badge bg-success">
+                        Seen
+                    </span>
+
+          <span th:unless="${msg.read}"
+                class="badge bg-warning text-dark">
+                        Unread
+                    </span>
+
+        </td>
+
+      </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

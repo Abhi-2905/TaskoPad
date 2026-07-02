@@ -1,0 +1,277 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div class="dashboard-card">
+    <div class="mb-3">
+
+        <button type="button" class="btn btn-secondary" onclick="loadEmployeeTasks()">
+
+            ← Back to Tasks
+
+        </button>
+
+    </div>
+    <div class="card-header-custom">
+
+        <h4>My Tasks</h4>
+
+    </div>
+    <div class="row mb-3">
+
+        <div class="col-md-6">
+
+            <input type="text" id="taskKeyword" class="form-control" placeholder="Search Task...">
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-primary" onclick="searchMyTasks()">
+
+                Search
+
+            </button>
+
+        </div>
+        <div class="col-md-3">
+
+            <select id="statusFilter" class="form-select" onchange="filterMyTasks()">
+
+                <option value="All">
+                    All Tasks
+                </option>
+
+                <option value="Pending">
+                    Pending
+                </option>
+
+                <option value="In Progress">
+                    In Progress
+                </option>
+
+                <option value="Completed">
+                    Completed
+                </option>
+
+            </select>
+
+        </div>
+    </div>
+
+    <div class="row mb-4">
+
+        <div class="col-md-3">
+
+            <div class="card text-center shadow-sm">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted mb-2">Total Tasks</h6>
+                    <h2 class="fw-bold text-primary" th:text="${totalTasks}">0</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card text-center shadow-sm">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted mb-2">Pending</h6>
+                    <h2 class="fw-bold text-warning" th:text="${pendingCount}">0</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card text-center shadow-sm">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted mb-2">In Progress</h6>
+                    <h2 class="fw-bold text-info" th:text="${inProgressCount}">0</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-3">
+
+            <div class="card text-center shadow-sm">
+
+                <div class="card-body">
+
+                    <h6 class="text-muted mb-2">Completed</h6>
+                    <h2 class="fw-bold text-success" th:text="${completedCount}">0</h2>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <div class="table-responsive">
+
+        <table class="table table-bordered">
+
+            <thead>
+
+                <tr>
+
+                    <th>Task</th>
+                    <th>Project</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Progress</th>
+                    <th>Deadline</th>
+                    <th>Document</th>
+                    <th>Checklist</th>
+
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr th:each="task : ${myTasks}">
+
+                    <td th:text="${task.taskTitle}"></td>
+
+                    <td th:text="${task.project != null ?
+                        task.project.projectName :
+                        'Independent'}"></td>
+
+                    <td th:text="${task.priority}"></td>
+
+                    <td>
+
+                        <span class="badge bg-danger"
+                            th:if="${task.status == 'Pending' and task.deadline != null and task.deadline.isBefore(T(java.time.LocalDate).now())}">
+                            Overdue
+                        </span>
+
+                        <span class="badge bg-success" th:if="${task.status == 'Completed'}">
+                            Completed
+                        </span>
+
+                        <span class="badge bg-primary" th:if="${task.status == 'In Progress'}">
+                            In Progress
+                        </span>
+
+                        <span class="badge bg-warning text-dark"
+                            th:if="${task.status == 'Pending' and (task.deadline == null or !task.deadline.isBefore(T(java.time.LocalDate).now()))}">
+                            Pending
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <div class="progress">
+                            <div class="progress-bar" role="progressbar"
+                                th:style="'width:' + ${(task.progress != null ? task.progress : 0)} + '%'">
+
+                                <span th:text="${(task.progress != null ? task.progress : 0) + '%'}"></span>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td th:text="${task.deadline}"></td>
+
+                    <td>
+
+                        <span th:if="${task.attachmentName != null}">
+
+                            <button class="btn btn-info btn-sm"
+                                th:onclick="'viewTaskFile(' + ${task.taskId} + ',\'employee\')'">
+                                View
+                            </button>
+
+                            <a class="btn btn-success btn-sm" th:href="@{/downloadTaskFile/{id}(id=${task.taskId})}">
+                                Download
+                            </a>
+
+                        </span>
+
+                        <span th:if="${task.attachmentName == null}">
+                            No File
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <button class="btn btn-info btn-sm"
+                            th:onclick="'loadEmployeeChecklist(' + ${task.taskId} + ')'">
+
+                            📋 Checklist
+
+                        </button>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+    <div class="d-flex justify-content-center mt-4">
+
+        <nav>
+
+            <ul class="pagination">
+
+                <li class="page-item" th:if="${currentPage > 0}">
+
+                    <a class="page-link" href="#"
+                        th:onclick="'loadEmployeeTasksPage(' + ${currentPage-1} + '); return false;'">
+
+                        Previous
+
+                    </a>
+
+                </li>
+
+                <li class="page-item" th:each="i : ${#numbers.sequence(0,totalPages-1)}"
+                    th:classappend="${i==currentPage} ? 'active'">
+
+                    <a class="page-link" href="#" th:text="${i+1}"
+                        th:onclick="'loadEmployeeTasksPage(' + ${i} + '); return false;'">
+
+                    </a>
+
+                </li>
+
+                <li class="page-item" th:if="${currentPage < totalPages-1}">
+
+                    <a class="page-link" href="#"
+                        th:onclick="'loadEmployeeTasksPage(' + ${currentPage+1} + '); return false;'">
+
+                        Next
+
+                    </a>
+
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </div>
+</div>

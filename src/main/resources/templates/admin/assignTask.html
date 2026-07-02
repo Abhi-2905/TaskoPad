@@ -1,0 +1,80 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div class="container mt-4">
+
+  <div class="row justify-content-center">
+
+    <div class="col-md-5">
+
+      <div class="card shadow-lg border-0 rounded-4">
+
+        <div class="card-header bg-primary text-white text-center">
+          <h4 class="mb-0">Assign Task</h4>
+        </div>
+
+        <div class="card-body p-4">
+
+          <form id="assignForm" onsubmit="return false;">
+
+            <input type="hidden"
+                   name="taskId"
+                   th:value="${task.taskId}">
+
+            <div class="mb-3">
+
+              <label class="form-label fw-bold">
+                Task Name
+              </label>
+
+              <input type="text"
+                     class="form-control"
+                     th:value="${task.taskTitle}"
+                     readonly>
+
+            </div>
+
+            <div class="mb-3">
+
+              <label class="form-label fw-bold">
+                Select Employee
+              </label>
+
+              <select name="employeeId"
+                      class="form-select">
+
+                <option value="">
+                  Select Employee
+                </option>
+
+                <option th:each="emp : ${employees}"
+                        th:value="${emp.id}"
+                        th:text="${emp.name}">
+                </option>
+
+              </select>
+
+            </div>
+            <div id="successMsg" class="mb-3"></div>
+
+            <div class="card shadow-lg border-0 rounded-4">
+
+            </div>
+            <button type="button"
+                    onclick="saveAssignment()"
+                    class="btn btn-primary w-100">
+
+              Assign Task
+
+            </button>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

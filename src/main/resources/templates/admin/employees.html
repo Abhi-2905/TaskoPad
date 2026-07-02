@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+
+
+  <title>Employee Management</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+        rel="stylesheet">
+
+  <link rel="stylesheet"
+        th:href="@{/css/employees.css}">
+
+</head>
+
+<body>
+
+<div class="page-container">
+
+  <li>
+
+    <a href="/Admin_Index" class="btn btn-dark mb-3">
+      ← Dashboard
+    </a>
+  </li>
+
+  <div class="top-section">
+
+    <h2 class="page-title">
+      Employee Management
+    </h2>
+
+    <a href="#"
+       onclick="loadAddEmployee()"
+       class="btn btn-primary">
+      + Add Employee
+    </a>
+
+  </div>
+
+  <div class="table-container">
+
+
+    <div class="search-section">
+
+      <input type="text"
+             id="keyword"
+             placeholder="Search Employee"
+             class="form-control search-input">
+
+      <select id="department" class="form-select">
+        <option value="">All Departments</option>
+        <option value="Software">Software</option>
+        <option value="Software Tester">Software Tester</option>
+        <option value="Java Developer">Java Developer</option>
+        <option value="Data Science">Data Science</option>
+        <option value="Tester">Tester</option>
+        <option value="HR">HR</option>
+      </select>
+
+      <button type="button"
+              onclick="searchEmployee()"
+              class="btn btn-primary">
+        Search
+      </button>
+
+    </div>
+    </form>
+
+    <table class="table table-hover">
+
+      <thead>
+
+      <tr>
+
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Department</th>
+        <th>Role</th>
+        <th>Joining Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+
+      </tr>
+
+      </thead>
+
+      <tbody>
+
+      <tr th:each="emp : ${employees}">
+
+        <td th:text="${emp.id}"></td>
+
+        <td th:text="${emp.name}"></td>
+
+        <td th:text="${emp.email}"></td>
+
+        <td th:text="${emp.phone}"></td>
+
+        <td th:text="${emp.department}"></td>
+
+        <td th:text="${emp.role}"></td>
+
+        <td th:text="${emp.joiningDate}"></td>
+        <td>
+    <span class="badge bg-success">
+        Active
+    </span>
+        </td>
+
+        <td>
+
+          <div class="d-flex gap-2">
+
+            <button class="btn btn-outline-warning btn-sm"
+                    th:onclick="'loadEditEmployee(' + ${emp.id} + ')'">
+
+              <i class="lni lni-pencil"></i>
+              Edit
+
+            </button>
+
+            <button class="btn btn-outline-danger btn-sm"
+                    th:onclick="'deleteEmployee(' + ${emp.id} + ')'">
+
+              <i class="lni lni-trash-can"></i>
+              Delete
+
+            </button>
+
+          </div>
+
+        </td>
+      </tr>
+
+      </tbody>
+
+    </table>
+    <div class="d-flex justify-content-center mt-4">
+
+      <nav>
+
+        <ul class="pagination">
+
+          <li class="page-item"
+              th:if="${currentPage > 0}">
+
+            <a class="page-link"
+               href="#"
+               th:onclick="'loadEmployeesPage(' + ${currentPage-1} + ')'">
+              Previous
+            </a>
+
+          </li>
+
+          <li class="page-item"
+              th:each="i : ${#numbers.sequence(0,totalPages-1)}">
+            <a class="page-link"
+               href="#"
+               th:text="${i+1}"
+               th:onclick="'loadEmployeesPage(' + ${i} + ')'">
+            </a>
+          </li>
+
+          <li class="page-item"
+              th:if="${currentPage < totalPages-1}">
+            <a class="page-link"
+               href="#"
+               th:text="'Next'"
+               th:onclick="'loadEmployeesPage(' + (${currentPage}+1) + ')'">
+            </a>
+          </li>
+
+          </li>
+
+        </ul>
+
+      </nav>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

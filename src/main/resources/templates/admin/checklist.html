@@ -1,0 +1,222 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<div class="container-fluid">
+
+  <!-- Page Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <button type="button" class="btn btn-secondary" onclick="loadTasks()">
+
+      ← Back to Tasks
+
+    </button>
+    <div>
+      <h2 class="fw-bold mb-1">
+
+        <i class="lni lni-list"></i> Task Checklist
+      </h2>
+
+      <p class="text-muted mb-0">
+        Task :
+        <span class="fw-semibold"
+              th:text="${task.taskTitle}">
+                </span>
+      </p>
+    </div>
+
+    <button class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#addChecklistModal">
+
+      <i class="lni lni-plus"></i>
+      Add Item
+
+    </button>
+
+  </div>
+
+  <!-- Checklist Card -->
+  <div class="card shadow-sm border-0">
+
+    <div class="card-body">
+
+      <table class="table table-hover align-middle">
+
+        <thead class="table-light">
+
+        <tr>
+          <th style="width: 80px;">#</th>
+          <th>Checklist Item</th>
+          <th>Description</th>
+          <th>Status</th>
+          <th style="width: 180px;">Actions</th>
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <!-- Empty State -->
+
+        <tr th:if="${#lists.isEmpty(checklistItems)}">
+
+          <td colspan="4" class="text-center py-5">
+
+            <i class="lni lni-empty-file fs-1 text-muted"></i>
+
+            <h5 class="mt-3">
+              No Checklist Items Found
+            </h5>
+
+            <p class="text-muted">
+              Click on "Add Checklist Item" to create one.
+            </p>
+
+          </td>
+
+        </tr>
+
+        <!-- Checklist Items -->
+
+        <tr th:each="item, stat : ${checklistItems}">
+
+          <td th:text="${stat.count}"></td>
+
+          <td>
+
+            <span th:text="${item.itemName}"></span>
+
+          </td>
+
+          <td>
+            <span th:text="${item.description} ?: 'No Description'"></span>
+          </td>
+
+          <td>
+
+                        <span th:if="${item.completed}"
+                              class="badge bg-success">
+
+                            Completed
+
+                        </span>
+
+            <span th:unless="${item.completed}"
+                  class="badge bg-warning text-dark">
+
+                            Pending
+
+                        </span>
+
+          </td>
+
+          <td>
+
+            <button class="btn btn-outline-warning btn-sm me-2">
+
+              <i class="lni lni-pencil"></i>
+              Edit
+
+            </button>
+
+            <a th:href="@{/tasks/checklist/delete/{id}(id=${item.id})}"
+               class="btn btn-outline-danger btn-sm"
+               onclick="deleteChecklist(event, this.href)">
+
+              <i class="lni lni-trash-can"></i>
+              Delete
+
+            </a>
+
+          </td>
+
+        </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+</div>
+<!-- Add Checklist Modal -->
+
+<div class="modal fade"
+     id="addChecklistModal"
+     tabindex="-1">
+
+  <div class="modal-dialog">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <h5 class="modal-title">
+          Add Checklist Item
+        </h5>
+
+        <button type="button"
+                class="btn-close"
+                data-bs-dismiss="modal">
+        </button>
+
+      </div>
+
+      <form id="checklistForm"
+            th:action="@{/tasks/{taskId}/checklist/add(taskId=${task.taskId})}"
+            method="post"
+            onsubmit="saveChecklist(event,this)">
+
+        <div class="modal-body">
+
+          <label class="form-label">
+            Checklist Item
+          </label>
+
+          <input type="text"
+                 class="form-control"
+                 name="itemName"
+                 placeholder="Enter checklist item"
+                 required>
+
+        </div>
+        <div class="mt-3">
+
+          <label class="form-label">
+            Description
+          </label>
+
+          <textarea class="form-control"
+                    name="description"
+                    rows="3"
+                    placeholder="Enter checklist description">
+    </textarea>
+
+        </div>
+
+        <div class="modal-footer">
+
+          <button type="button"
+                  class="btn btn-secondary"
+                  data-bs-dismiss="modal">
+
+            Cancel
+
+          </button>
+
+          <button type="submit"
+                  class="btn btn-primary">
+
+            Save
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

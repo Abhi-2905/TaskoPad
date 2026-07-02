@@ -1,0 +1,157 @@
+
+<style>
+.action-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+}
+td:nth-child(7) {
+    max-width: 180px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.action-links .btn {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0;
+}
+
+.action-links .btn:hover {
+    text-decoration: underline;
+}
+
+th:last-child,
+td:last-child {
+    min-width: 180px;
+}
+</style>
+<html xmlns:th="http://www.thymeleaf.org">
+<div class="container-fluid">
+  <!-- your existing page content -->
+</div>
+<div class="container mt-4">
+
+  <div class="card shadow border-0 rounded-4">
+
+    <div class="card-header bg-primary text-white
+                    d-flex justify-content-between align-items-center">
+      <button type="button"
+              class="btn btn-outline-light btn-sm"
+              onclick="loadDashboard()">
+        <i class="lni lni-arrow-left"></i>
+        Back
+      </button>
+      <h4 class="mb-0">
+        Employee Reports
+      </h4>
+
+
+
+    </div>
+
+    <div class="card-body">
+
+      <div class="table-responsive">
+
+        <table class="table table-hover align-middle">
+
+          <thead>
+
+            <tr>
+
+              <th>Employee</th>
+              <th>Project</th>
+              <th>Task</th>
+              <th>Priority</th>
+              <th>Deadline</th>
+              <th>Status</th>
+              <th>Report</th>
+              <th>Action</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody>
+
+            <tr th:if="${#lists.isEmpty(reports)}">
+
+              <td colspan="8" class="text-center text-muted">
+
+                No reports uploaded.
+
+              </td>
+
+            </tr>
+
+            <tr th:each="report : ${reports}">
+
+              <td th:text="${report.employee.name}">
+                Employee
+              </td>
+
+              <td th:text="${report.task.project != null ?
+                                      report.task.project.projectName :
+                                      'No Project'}">
+
+                Project
+
+              </td>
+
+              <td th:text="${report.task.taskTitle}">
+                Task
+              </td>
+
+              <td th:text="${report.task.priority}">
+                Priority
+              </td>
+
+              <td th:text="${report.task.deadline}">
+                Deadline
+              </td>
+
+              <td>
+                      <span th:classappend="
+                            ${report.task.status == 'Completed'} ? ' text-success fw-bold' :
+                            (${report.task.status == 'In Progress'} ? ' text-warning fw-bold' :
+                            ' text-secondary fw-bold')"
+                            th:text="${report.task.status}">
+                      </span>
+              </td>
+
+              <td th:text="${report.fileName}">
+                File
+              </td>
+              <td>
+                <div class="action-links">
+                  <a href="javascript:void(0)"
+                     class="text-primary text-decoration-none fw-semibold"
+                     th:onclick="'viewAdminReport(' + ${report.id} + ')'">
+                    <i class="lni lni-eye"></i> View
+                  </a>
+
+                  <a class="text-success text-decoration-none fw-semibold"
+                     th:href="@{'/downloadTaskReport/' + ${report.id}}">
+                    <i class="lni lni-download"></i> Download
+                  </a>
+                </div>
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

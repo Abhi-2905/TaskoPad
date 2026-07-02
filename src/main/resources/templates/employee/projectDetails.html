@@ -1,0 +1,551 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<div class="container-fluid py-4">
+
+    <!-- Header -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <div>
+
+            <button class="btn btn-light border mb-3"
+                    onclick="loadEmployeeProjects()">
+
+                ← Back to Projects
+
+            </button>
+
+            <h2 class="fw-bold mb-1">
+
+                <i class="bi bi-folder-fill text-primary"></i>
+
+                <span th:text="${project.projectName}"></span>
+
+            </h2>
+
+            <p class="text-muted mb-0">
+
+                <i class="bi bi-building"></i>
+
+                <span th:text="${project.clientName}"></span>
+
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Top Cards -->
+
+    <div class="row g-4">
+
+        <!-- Project Information -->
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-4">
+
+                        Project Information
+
+                    </h5>
+
+                    <div class="row">
+
+                        <div class="col-md-6 mb-3">
+
+                            <small class="text-muted">
+                                Description
+                            </small>
+
+                            <p class="fw-semibold"
+                               th:text="${project.description}">
+                            </p>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <small class="text-muted">
+                                Priority
+                            </small>
+
+                            <br>
+
+                            <span class="badge rounded-pill px-3 py-2"
+
+                                  th:classappend="${project.priority=='High'} ?
+                                   ' bg-danger' :
+                                   (${project.priority=='Medium'} ?
+                                   ' bg-warning text-dark' :
+                                   ' bg-success')"
+
+                                  th:text="${project.priority}">
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+
+                            <small class="text-muted">
+
+                                Status
+
+                            </small>
+
+                            <br>
+
+                            <span class="badge rounded-pill px-3 py-2"
+
+                                  th:classappend="${projectStatus=='Completed'} ?
+                                  ' bg-success' :
+                                  (${projectStatus=='In Progress'} ?
+                                  ' bg-primary' :
+                                  ' bg-secondary')"
+
+                                  th:text="${projectStatus}">
+                            </span>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <small class="text-muted">
+
+                                Start Date
+
+                            </small>
+
+                            <p class="fw-semibold"
+                               th:text="${project.startDate}">
+                            </p>
+
+                        </div>
+
+                        <div class="col-md-3">
+
+                            <small class="text-muted">
+
+                                Deadline
+
+                            </small>
+
+                            <p class="fw-semibold"
+                               th:text="${project.endDate}">
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Progress Card -->
+
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-4">
+
+                        Project Progress
+
+                    </h5>
+
+                    <div class="text-center">
+
+                        <h1 class="fw-bold text-primary"
+                            th:text="${progress}+'%'">
+                        </h1>
+
+                    </div>
+
+                    <div class="progress mb-4"
+                         style="height:12px;">
+
+                        <div class="progress-bar bg-primary"
+
+                             th:style="'width:'+${progress}+'%'">
+
+                        </div>
+
+                    </div>
+
+                    <div class="row text-center">
+
+                        <div class="col-6 mb-3">
+
+                            <div class="border rounded-3 p-3">
+
+                                <h4 class="fw-bold"
+                                    th:text="${totalTasks}">
+                                </h4>
+
+                                <small>Total Tasks</small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-6 mb-3">
+
+                            <div class="border rounded-3 p-3">
+
+                                <h4 class="fw-bold text-success"
+                                    th:text="${completedTasks}">
+                                </h4>
+
+                                <small>Completed</small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <div class="border rounded-3 p-3">
+
+                                <h4 class="fw-bold text-warning"
+                                    th:text="${pendingTasks}">
+                                </h4>
+
+                                <small>Pending</small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="col-6">
+
+                            <div class="border rounded-3 p-3">
+
+                                <h4 class="fw-bold text-primary"
+                                    th:text="${inProgressTasks}">
+                                </h4>
+
+                                <small>In Progress</small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- ========================= -->
+    <!-- My Tasks + Team Members -->
+    <!-- ========================= -->
+
+    <div class="row mt-4 g-4">
+
+        <!-- My Tasks -->
+
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+
+                        <h5 class="fw-bold mb-0">
+
+                            <i class="bi bi-list-check text-primary"></i>
+
+                            My Tasks
+
+                        </h5>
+
+                        <span class="badge bg-primary rounded-pill"
+                              th:text="${#lists.size(myTasks)} + ' Tasks'">
+                    </span>
+
+                    </div>
+
+                    <div th:if="${#lists.isEmpty(myTasks)}">
+
+                        <div class="text-center py-5">
+
+                            <i class="bi bi-clipboard-x fs-1 text-secondary"></i>
+
+                            <p class="text-muted mt-3">
+
+                                No tasks assigned.
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div th:unless="${#lists.isEmpty(myTasks)}">
+
+                        <div class="card border mb-3"
+                             th:each="task : ${myTasks}">
+
+                            <div class="card-body">
+
+                                <div class="row align-items-center">
+
+                                    <div class="col-md-5">
+
+                                        <h6 class="fw-bold mb-1"
+                                            th:text="${task.taskTitle}">
+                                        </h6>
+
+                                        <small class="text-muted"
+                                               th:text="${task.description}">
+                                        </small>
+
+                                    </div>
+
+                                    <div class="col-md-2 text-center">
+
+                                    <span class="badge"
+
+                                          th:classappend="${task.priority=='High'} ?
+                                          ' bg-danger' :
+                                          (${task.priority=='Medium'} ?
+                                          ' bg-warning text-dark' :
+                                          ' bg-success')"
+
+                                          th:text="${task.priority}">
+                                    </span>
+
+                                    </div>
+
+                                    <div class="col-md-2 text-center">
+
+                                    <span class="badge"
+
+                                          th:classappend="${task.status=='Completed'} ?
+                                          ' bg-success' :
+                                          (${task.status=='In Progress'} ?
+                                          ' bg-primary' :
+                                          ' bg-secondary')"
+
+                                          th:text="${task.status}">
+                                    </span>
+
+                                    </div>
+
+                                    <div class="col-md-3 text-end">
+
+                                        <small class="text-muted">
+
+                                            Deadline
+
+                                        </small>
+
+                                        <br>
+
+                                        <strong th:text="${task.deadline}">
+                                        </strong>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Team Members -->
+
+        <div class="col-lg-4">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-4">
+
+                    <h5 class="fw-bold mb-4">
+
+                        <i class="bi bi-people-fill text-primary"></i>
+
+                        Team Members
+
+                    </h5>
+
+                    <div class="d-flex align-items-center mb-3"
+
+                         th:each="member : ${teamMembers}">
+
+                        <div class="rounded-circle bg-primary text-white
+                                d-flex justify-content-center align-items-center"
+
+                             style="width:50px;height:50px;">
+
+                        <span class="fw-bold"
+
+                              th:text="${#strings.substring(member.name,0,1)}">
+                        </span>
+
+                        </div>
+
+                        <div class="ms-3">
+
+                            <h6 class="mb-0"
+                                th:text="${member.name}">
+                            </h6>
+
+                            <small class="text-muted"
+                                   th:text="${member.role}">
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- ========================================= -->
+    <!-- Project Task Overview -->
+    <!-- ========================================= -->
+
+    <div class="card border-0 shadow-sm rounded-4 mt-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-4">
+
+                <h5 class="fw-bold mb-0">
+
+                    <i class="bi bi-kanban-fill text-primary"></i>
+
+                    Project Task Overview
+
+                </h5>
+
+                <span class="badge bg-dark rounded-pill"
+                      th:text="${#lists.size(projectTasks)} + ' Total Tasks'">
+            </span>
+
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table align-middle">
+
+                    <thead class="table-light">
+
+                    <tr>
+
+                        <th>Task</th>
+
+                        <th>Employee</th>
+
+                        <th>Priority</th>
+
+                        <th>Status</th>
+
+                        <th>Deadline</th>
+
+                    </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    <tr th:each="task : ${projectTasks}">
+
+                        <td>
+
+                            <strong th:text="${task.taskTitle}"></strong>
+
+                            <br>
+
+                            <small class="text-muted"
+                                   th:text="${task.description}">
+                            </small>
+
+                        </td>
+
+                        <td>
+
+                            <i class="bi bi-person-circle text-primary"></i>
+
+                            <span th:text="${task.employee.name}"></span>
+
+                        </td>
+
+                        <td>
+
+                        <span class="badge rounded-pill"
+
+                              th:classappend="${task.priority=='High'} ?
+                               ' bg-danger' :
+                               (${task.priority=='Medium'} ?
+                               ' bg-warning text-dark' :
+                               ' bg-success')"
+
+                              th:text="${task.priority}">
+                        </span>
+
+                        </td>
+
+                        <td>
+
+                        <span class="badge rounded-pill"
+
+                              th:classappend="${task.status=='Completed'} ?
+                               ' bg-success' :
+                               (${task.status=='In Progress'} ?
+                               ' bg-primary' :
+                               ' bg-secondary')"
+
+                              th:text="${task.status}">
+                        </span>
+
+                        </td>
+
+                        <td>
+
+                            <i class="bi bi-calendar-event text-danger"></i>
+
+                            <span th:text="${task.deadline}"></span>
+
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

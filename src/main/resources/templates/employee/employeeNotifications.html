@@ -1,0 +1,123 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <button type="button"
+                class="btn btn-secondary mb-3"
+                onclick="goToEmpDashboard()">
+            <i class="lni lni-arrow-left"></i>
+            Back
+        </button>
+        <h2 class="fw-bold">
+            🔔 Notifications
+        </h2>
+
+        <div>
+
+        <span class="badge bg-primary fs-6 me-2"
+              th:text="${notifications.size()} + ' Total'">
+            0 Total
+        </span>
+
+            <button class="btn btn-outline-primary btn-sm"
+                    onclick="markAllNotificationsRead()">
+                ✓ Mark All Read
+            </button>
+
+        </div>
+
+    </div>
+    <!-- No Notifications -->
+    <div th:if="${#lists.isEmpty(notifications)}">
+
+        <div class="alert alert-info text-center rounded-4 shadow-sm">
+
+            <h5 class="mb-0">
+                🎉 You're all caught up!
+            </h5>
+
+            <small>
+                No notifications available.
+            </small>
+
+        </div>
+
+    </div>
+
+    <!-- Notifications -->
+    <div th:each="notification : ${notifications}">
+
+        <div class="card shadow-sm border-0 rounded-4 mb-3">
+
+            <div class="card-body">
+
+                <div class="d-flex justify-content-between align-items-start">
+
+                    <div>
+
+                        <!-- Badge -->
+                        <span class="badge bg-danger mb-2"
+                              th:if="${!notification.read}">
+
+                            🔴 New
+
+                        </span>
+
+                        <span class="badge bg-success mb-2"
+                              th:if="${notification.read}">
+
+                            🟢 Read
+
+                        </span>
+
+                        <!-- Message -->
+                        <h5 class="fw-semibold mb-2"
+                            th:text="${notification.message}">
+                            Notification Message
+                        </h5>
+
+                        <!-- Type -->
+                        <!-- Type -->
+                        <small class="text-primary fw-semibold">
+
+                            Type:
+
+                            <span th:if="${notification.type == 'TASK_ASSIGNED'}">
+        📌 Task Assigned
+    </span>
+
+                            <span th:if="${notification.type == 'TASK_OVERDUE'}">
+        ⚠️ Overdue Task
+    </span>
+
+                            <span th:if="${notification.type == 'ADMIN_MESSAGE'}">
+        📨 Admin Message
+    </span>
+
+                        </small>
+
+                        <br>
+
+                        <!-- Date -->
+                        <small class="text-muted">
+
+                            📅
+                            <span th:text="${#temporals.format(notification.createdAt,
+                            'dd MMM yyyy, hh:mm a')}">
+                                10 Jun 2026, 03:30 PM
+                            </span>
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

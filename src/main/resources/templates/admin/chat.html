@@ -1,0 +1,96 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<div class="container-fluid mt-3">
+
+  <div class="row">
+
+    <!-- Employee List -->
+    <!-- Employee List -->
+    <div class="col-md-4">
+
+      <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">👥 Employees</h5>
+        </div>
+
+        <div class="card-body p-2">
+
+          <!-- Search -->
+          <input type="text"
+                 id="employeeSearch"
+                 class="form-control mb-2"
+                 placeholder="🔍 Search Employee..."
+                 onkeyup="searchEmployees()">
+
+          <!-- Select All -->
+          <div class="form-check mb-2">
+            <input class="form-check-input"
+                   type="checkbox"
+                   id="selectAllEmployees"
+                   onchange="toggleAllEmployees(this)">
+
+            <label class="form-check-label fw-bold">
+              Select All
+            </label>
+          </div>
+
+        </div>
+
+        <div class="list-group" id="employeeList">
+
+          <div class="list-group-item employee-item"
+               th:each="employee : ${employees}"
+               th:attr="data-name=${employee.name}">
+
+            <div class="d-flex align-items-center">
+
+              <!-- Multiple Selection -->
+              <input class="form-check-input me-2 employee-checkbox"
+                     type="checkbox"
+                     th:value="${employee.id}"
+                     onclick="event.stopPropagation();">
+
+              <!-- Existing Chat Functionality -->
+              <div class="flex-grow-1"
+                   th:onclick="'loadConversation(' + ${employee.id} + ')'"
+                   style="cursor:pointer;">
+
+                <strong th:text="${employee.name}"></strong>
+
+                <br>
+
+                <small class="text-muted"
+                       th:text="${employee.department}">
+                </small>
+
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+    <!-- Chat Area -->
+    <div class="col-md-8" id="chatArea">
+
+      <div class="card shadow">
+
+        <div class="card-body text-center">
+
+          <h4>💬 Select an Employee</h4>
+
+          <p>Choose an employee from the left to start chatting.</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

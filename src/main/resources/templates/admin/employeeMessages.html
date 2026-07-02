@@ -1,0 +1,65 @@
+
+<html xmlns:th="http://www.thymeleaf.org">
+<div th:if="${#lists.isEmpty(messages)}">
+
+  <div class="alert alert-info mb-0">
+    No employee messages found.
+  </div>
+
+</div>
+
+<div th:unless="${#lists.isEmpty(messages)}">
+
+  <div th:each="msg : ${messages}"
+       class="card shadow-sm mb-3">
+
+    <div class="card-body">
+
+      <div class="d-flex justify-content-between align-items-center">
+
+        <h6 class="fw-bold mb-0">
+          👤
+          <span th:text="${msg.employee.name}">
+            Employee Name
+        </span>
+        </h6>
+
+        <span th:if="${msg.read}"
+              class="badge bg-success">
+        Seen
+    </span>
+
+        <span th:unless="${msg.read}"
+              class="badge bg-warning text-dark">
+        Unread
+    </span>
+
+      </div>
+
+      <p class="mb-1">
+        <strong>Subject:</strong>
+        <span th:text="${msg.subject}">
+                    Subject
+                </span>
+      </p>
+
+      <p class="mb-2"
+         th:text="${msg.message}">
+        Message
+      </p>
+
+      <small class="text-muted"
+             th:text="${#temporals.format(msg.createdAt,
+                           'dd MMM yyyy hh:mm a')}">
+        Date
+      </small>
+      <button class="btn btn-sm btn-primary"
+              th:onclick="'viewEmployeeMessage(' + ${msg.id} + ')'">
+        View Message
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

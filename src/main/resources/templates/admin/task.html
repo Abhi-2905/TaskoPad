@@ -1,0 +1,403 @@
+<style>
+.action-links{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+}
+
+.action-links a:hover,
+.text-info:hover,
+.text-primary:hover,
+.text-danger:hover,
+.text-warning:hover,
+.text-success:hover{
+    text-decoration:underline !important;
+}
+</style>
+<html xmlns:th="http://www.thymeleaf.org">
+<div class="hero mb-4">
+
+  <div>
+    <h1>Task Management</h1>
+    <p>Create, track and manage project tasks.</p>
+  </div>
+
+  <div>
+    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#taskModal">
+      + Create Task
+    </button>
+  </div>
+
+</div>
+
+<div class="row g-4 mt-4">
+
+  <div class="col-xl-3 col-md-6">
+
+    <div class="stats-card blue">
+
+      <h5 style="color:black">Total Tasks</h5>
+
+      <h2 th:text="${totalTasks}">0</h2>
+
+    </div>
+
+  </div>
+
+  <div class="col-xl-3 col-md-6">
+
+    <div class="stats-card orange">
+
+      <h5 style="color:black">Pending Tasks</h5>
+
+      <h2 th:text="${pendingTasks}">0</h2>
+
+    </div>
+
+  </div>
+
+  <div class="col-xl-3 col-md-6">
+
+    <div class="stats-card green">
+
+      <h5 style="color:black">Completed Tasks</h5>
+
+      <h2 th:text="${completedTasks}">0</h2>
+
+    </div>
+
+  </div>
+
+  <div class="col-xl-3 col-md-6">
+
+    <div class="stats-card red">
+
+      <h5 style="color:black">Unassigned Tasks</h5>
+
+      <h2 th:text="${unassignedTasks}">0</h2>
+
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="dashboard-card mt-4">
+
+  <div class="card-header-custom">
+
+    <h4>
+      Task List
+    </h4>
+
+  </div>
+
+  <div class="table-responsive">
+
+    <table class="table">
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Task Title</th>
+          <th>Description</th>
+          <th>Project</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Progress</th>
+          <th>Deadline</th>
+          <th>Attachment</th>
+          <th>Manage Checklist </th>
+          <th>Actions</th>
+          <th> Assign To</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr th:each="task : ${tasks}">
+
+          <td th:text="${task.taskId}"></td>
+
+          <td th:text="${task.taskTitle}"></td>
+
+          <td th:text="${task.description}"></td>
+
+          <td th:text="${task.project != null ?
+                  task.project.projectName :
+                  'Independent'}"></td>
+
+          <td th:text="${task.priority}"></td>
+
+
+          <td>
+
+    <span class="text-danger fw-bold"
+          th:if="${task.status == 'Pending' and task.deadline != null and task.deadline.isBefore(T(java.time.LocalDate).now())}">
+        Overdue
+    </span>
+
+            <span class="text-success fw-bold"
+                  th:if="${task.status == 'Completed'}">
+        Completed
+    </span>
+
+            <span class="text-primary fw-bold"
+                  th:if="${task.status == 'In Progress'}">
+        In Progress
+    </span>
+
+            <span class="text-warning fw-bold"
+                  th:if="${task.status == 'Pending' and (task.deadline == null or !task.deadline.isBefore(T(java.time.LocalDate).now()))}">
+        Pending
+    </span>
+
+          </td>
+
+          <td>
+
+            <div class="progress">
+              <div class="progress-bar" role="progressbar"
+                   th:style="'width:' + ${(task.progress != null ? task.progress : 0)} + '%'">
+
+                <span th:text="${(task.progress != null ? task.progress : 0) + '%'}"></span>
+
+              </div>
+
+            </div>
+
+          </td>
+
+
+          <td th:text="${task.deadline}"></td>
+
+          <td>
+
+    <span th:if="${task.attachmentName == null}">
+        No File
+    </span>
+
+            <a th:if="${task.attachmentName != null}"
+               href="javascript:void(0)"
+               class="text-info fw-semibold text-decoration-none"
+               th:onclick="'viewTaskFile(' + ${task.taskId} + ',\'admin\')'">
+              <i class="lni lni-eye"></i> View
+            </a>
+
+          </td>
+          <td>
+
+            <a href="javascript:void(0)"
+               class="text-info fw-semibold text-decoration-none"
+               th:onclick="'loadChecklist(' + ${task.taskId} + ')'">
+
+              <i class="lni lni-list"></i> Checklist
+
+            </a>
+
+          </td>
+          <td>
+
+            <div class="action-links">
+
+              <a href="javascript:void(0)"
+                 class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1"
+                 th:onclick="'deleteTask(' + ${task.taskId} + ')'">
+                <i class="lni lni-trash-can"></i>
+                Delete
+              </a>
+
+              <a href="javascript:void(0)"
+                 class="btn btn-outline-warning btn-sm"
+                 th:onclick="'editTask(' + ${task.taskId} + ')'">
+                <i class="lni lni-pencil"></i> Edit
+              </a>
+
+            </div>
+
+          </td>
+          <td>
+
+            <a href="javascript:void(0)"
+               class="text-primary fw-semibold text-decoration-none"
+               th:onclick="'loadAssignTask(' + ${task.taskId} + ')'">
+
+              Assign
+
+            </a>
+
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+
+    <div class="d-flex justify-content-center mt-3">
+
+      <nav>
+
+        <ul class="pagination">
+
+          <li class="page-item" th:if="${currentPage > 0}">
+
+            <a class="page-link" href="#" th:onclick="'loadTasksPage(' + ${currentPage-1} + ')'">
+              Previous
+            </a>
+
+          </li>
+
+          <li class="page-item" th:each="i : ${#numbers.sequence(0,totalPages-1)}">
+            <a class="page-link" href="#" th:text="${i+1}" th:onclick="'loadTasksPage(' + ${i} + ')'">
+            </a>
+          </li>
+
+          <li class="page-item" th:if="${currentPage < totalPages-1}">
+            <a class="page-link" href="#" th:text="'Next'" th:onclick="'loadTasksPage(' + (${currentPage}+1) + ')'">
+            </a>
+          </li>
+
+          </li>
+
+        </ul>
+
+      </nav>
+
+    </div>
+
+
+
+
+  </div>
+
+</div>
+
+
+
+<div class="modal fade" id="taskModal" tabindex="-1">
+
+  <div class="modal-dialog modal-lg">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <h5 class="modal-title">
+          Create New Task
+        </h5>
+
+        <button type="button" class="btn-close" data-bs-dismiss="modal">
+        </button>
+
+      </div>
+
+      <div class="modal-body">
+        <form id="taskForm" onsubmit="return false;" enctype="multipart/form-data">
+          <input type="hidden" id="taskId" name="taskId">
+          <div class="row">
+
+            <div class="col-md-6 mb-3">
+
+              <label class="form-label">
+                Task Title *
+              </label>
+
+              <input type="text" id="taskTitle" name="taskTitle" class="form-control" placeholder="Enter task title">
+
+            </div>
+
+            <div class="col-md-6 mb-3">
+
+              <label class="form-label">
+                Project *
+              </label>
+
+              <select id="projectId" name="projectId" class="form-select">
+
+                <option value="">Independent Task</option>
+
+                <option th:each="p : ${projects}" th:value="${p.id}" th:text="${p.projectName}">
+                </option>
+
+              </select>
+
+
+            </div>
+
+          </div>
+
+          <div class="mb-3">
+
+            <label class="form-label">
+              Description
+            </label>
+
+            <textarea id="description" name="description" class="form-control" rows="4"
+              placeholder="Enter task description"></textarea>
+
+          </div>
+
+          <div class="row">
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">
+                Priority
+              </label>
+              <select id="priority" name="priority" class="form-select">
+
+                <option>High</option>
+                <option>Medium</option>
+                <option>Low</option>
+
+              </select>
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">
+                Deadline
+              </label>
+
+              <input type="date" id="deadline" name="deadline"
+                th:attr="min=${#temporals.format(#temporals.createNow(), 'yyyy-MM-dd')}" class="form-control">
+
+            </div>
+
+            <div class="col-md-4 mb-3">
+
+              <label class="form-label">
+                Attachment
+              </label>
+
+              <input type="file" name="attachment" class="form-control">
+
+            </div>
+
+          </div>
+
+        </form>
+
+      </div>
+      <div class="modal-footer">
+
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+
+          Cancel
+
+        </button>
+
+        <button type="button" onclick="saveTask()" class="btn btn-primary">
+          Create Task
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

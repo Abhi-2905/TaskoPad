@@ -1,0 +1,86 @@
+<div class="container mt-4">
+
+  <div class="card shadow border-0 rounded-4">
+
+    <div class="card-header bg-primary text-white
+            d-flex justify-content-between align-items-center">
+      <button type="button"
+              class="btn btn-secondary mb-3"
+              onclick="goToEmpDashboard()">
+        <i class="lni lni-arrow-left"></i>
+        Back
+      </button>
+      <h4 class="mb-0">
+        📨 Contact Admin
+      </h4>
+      <button id="messageToggleBtn"
+              class="btn btn-outline-light btn-sm"
+              onclick="loadMyMessages()">
+
+        <i class="lni lni-list"></i>
+        View Messages
+
+      </button>
+
+    </div>
+    <div class="card-body">
+
+      <!-- Send Message Section -->
+      <div id="sendSection">
+
+        <form id="contactAdminForm">
+
+          <div class="mb-3">
+
+            <label class="form-label fw-semibold">
+              Subject
+            </label>
+
+            <input type="text"
+                   class="form-control"
+                   name="subject"
+                   placeholder="Enter subject"
+                   required>
+
+          </div>
+
+          <div class="mb-3">
+
+            <label class="form-label fw-semibold">
+              Message
+            </label>
+
+            <textarea class="form-control"
+                      rows="5"
+                      name="message"
+                      placeholder="Write your message here..."
+                      required></textarea>
+
+          </div>
+
+          <button type="button"
+                  class="btn btn-primary"
+                  onclick="sendMessageToAdmin()">
+
+            Send Message
+
+          </button>
+
+        </form>
+
+      </div>
+
+
+      <!-- Message History Section -->
+      <div id="messagesSection" style="display: none;">
+
+        <div id="messagesContainer">
+          <!-- AJAX messages will come here -->
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>

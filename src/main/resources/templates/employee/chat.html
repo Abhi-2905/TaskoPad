@@ -1,0 +1,172 @@
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div class="employee-chat-container">
+
+  <input
+          type="hidden"
+          id="employeeId"
+          th:value="${employee.id}">
+
+  <!-- ================= HEADER ================= -->
+
+  <div class="employee-chat-header">
+
+    <div class="chat-user">
+
+      <div class="avatar">
+
+        A
+
+        <span class="online-dot"></span>
+
+      </div>
+
+      <div>
+
+        <h5>Administrator</h5>
+
+        <small>Always available</small>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= MESSAGES ================= -->
+
+  <div
+          id="chatMessages"
+          class="employee-chat-body">
+
+    <div
+            th:if="${#lists.isEmpty(messages)}"
+            class="empty-chat">
+
+      <i class="bi bi-chat-dots"></i>
+
+      <p>No conversation yet.</p>
+
+      <small>
+        Start chatting with your administrator.
+      </small>
+
+    </div>
+
+
+    <div th:each="msg : ${messages}">
+
+      <!-- ADMIN -->
+
+      <div
+              th:if="${msg.sender=='ADMIN'}"
+              class="message-row left">
+
+        <div class="message-avatar">
+
+          A
+
+        </div>
+
+        <div class="message-bubble admin">
+
+          <div
+                  class="message-text"
+                  th:text="${msg.message}">
+          </div>
+
+          <div class="message-footer">
+
+            <small
+                    th:text="${#temporals.format(msg.createdAt,'dd MMM hh:mm a')}">
+            </small>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- EMPLOYEE -->
+
+      <div
+              th:if="${msg.sender=='EMPLOYEE'}"
+              class="message-row right">
+
+        <div class="message-bubble employee">
+
+          <div
+                  class="message-text"
+                  th:text="${msg.message}">
+          </div>
+
+          <div class="message-footer">
+
+            <small
+                    th:text="${#temporals.format(msg.createdAt,'dd MMM hh:mm a')}">
+            </small>
+
+            <small
+                    class="message-status"
+                    th:id="'status-'+${msg.id}">
+
+                            <span th:if="${msg.read}">
+                                ✓✓
+                            </span>
+
+              <span th:unless="${msg.read}">
+                                ✓
+                            </span>
+
+            </small>
+
+          </div>
+
+        </div>
+
+        <div class="message-avatar employee">
+
+          ME
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- ================= FOOTER ================= -->
+
+  <div class="employee-chat-footer">
+
+    <input
+
+            id="employeeChatMessage"
+
+            type="text"
+
+            class="chat-input"
+
+            placeholder="Write a message...">
+
+    <button
+
+            onclick="sendEmployeeMessage()"
+
+            class="send-btn"
+
+            type="button">
+
+      <i class="bi bi-send-fill"></i>
+
+      <span>Send</span>
+
+    </button>
+
+  </div>
+
+</div>
